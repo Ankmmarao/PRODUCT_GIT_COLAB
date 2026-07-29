@@ -1,10 +1,9 @@
 package com.iispl.service;
 
-import java.util.List;
-
 import com.iispl.dao.ProductDao;
 import com.iispl.dao.ProductDaoIMPL;
 import com.iispl.entity.Product;
+import java.util.List;
 
 public class ProductServiceIMPL implements ProductServices {
 
@@ -42,6 +41,12 @@ public class ProductServiceIMPL implements ProductServices {
     public void deleteProduct(String productCode) {
 
         productDao.deleteProduct(productCode);
+
+    }
+     @Override
+    public List<Product> displayActiveProduct() {
+
+        return productDao.displayActiveProduct();
 
     }
 

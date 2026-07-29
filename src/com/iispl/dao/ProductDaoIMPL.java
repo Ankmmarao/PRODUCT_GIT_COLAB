@@ -1,15 +1,13 @@
 package com.iispl.dao;
 
+import com.iispl.connectionpool.ConnectionPool;
+import com.iispl.entity.Product;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.sql.DataSource;
-
-import com.iispl.connectionpool.ConnectionPool;
-import com.iispl.entity.Product;
 
 public class ProductDaoIMPL implements ProductDao {
 
@@ -181,6 +179,39 @@ public class ProductDaoIMPL implements ProductDao {
             exception.printStackTrace();
         }
     }
+@Override
+    public List<Product> displayActiveProduct() {
 
+        List<Product> activeProducts = new ArrayList<>();
+
+        String selectQuery = "SELECT * FROM \"Product\" WHERE activationDate <= CURRENT_DATE AND expiryDate >= CURRENT_DATE";
+
+        try {
+
+            DataSource dataSource = ConnectionPool.getDataSource();
+
+            try (Connection connection = dataSource.getConnection();
+                    PreparedStatement preparedStatement = connection.prepareStatement(selectQuery);
+                    ResultSet resultSet = preparedStatement.executeQuery()) {
+
+                while (resultSet.next()) {
+
+                    Product product = new Product(
+                            resultSet.getString("productcode"),
+                            resultSet.getString("productName"),
+                            resultSet.getString("productdescription"),
+                            resultSet.getDate("activationDate").toLocalDate(),
+                            resultSet.getDate("expiryDate").toLocalDate());
+
+                    activeProducts.add(product);
+                }
+            }
+
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
+
+        return activeProducts;
+    }
 	
 }

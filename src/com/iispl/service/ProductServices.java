@@ -1,8 +1,7 @@
 package com.iispl.service;
 
-import java.util.List;
-
 import com.iispl.entity.Product;
+import java.util.List;
 
 public interface ProductServices {
 	void createProduct(Product product);
@@ -14,4 +13,6 @@ public interface ProductServices {
 	void updateProduct(String productCode, String productName);
 
 	void deleteProduct(String productCode);
+
+	List<Product> displayActiveProduct();
 }
