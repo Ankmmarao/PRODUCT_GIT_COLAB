@@ -213,5 +213,39 @@ public class ProductDaoIMPL implements ProductDao {
 
         return activeProducts;
     }
-	
+
+    @Override
+    public List<Product> getExpireProducts() {
+        List<Product> productList = new ArrayList<>();
+
+        String expireQuery = "SELECT * FROM products WHERE expiry_date < CURRENT_DATE;";
+
+        try {
+
+            DataSource dataSource = ConnectionPool.getDataSource();
+
+            try (Connection connection = dataSource.getConnection();
+                 PreparedStatement preparedStatement = connection.prepareStatement(expireQuery);
+                 ResultSet resultSet = preparedStatement.executeQuery()) {
+
+                while (resultSet.next()) {
+
+                    Product product = new Product(
+                            resultSet.getString("productcode"),
+                            resultSet.getString("productName"),
+                            resultSet.getString("productdescription"),
+                            resultSet.getDate("activationDate").toLocalDate(),
+                            resultSet.getDate("expiryDate").toLocalDate());
+
+                    productList.add(product);
+                }
+            }
+
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
+
+        return productList;
+    }
+
 }
