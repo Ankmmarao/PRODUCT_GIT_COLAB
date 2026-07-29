@@ -50,4 +50,10 @@ public class ProductServiceIMPL implements ProductServices {
 
     }
 
+    @Override
+    public List<Product> getExpireProducts() {
+        return productDao.getExpireProducts();
+
+    }
+
 }

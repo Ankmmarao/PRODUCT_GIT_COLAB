@@ -23,4 +23,5 @@ public interface ProductDao {
     // Retrieve all active products
     List<Product> displayActiveProduct();
 
+    List<Product> getExpireProducts();
 }

@@ -15,4 +15,6 @@ public interface ProductServices {
 	void deleteProduct(String productCode);
 
 	List<Product> displayActiveProduct();
+
+    List<Product> getExpireProducts();
 }

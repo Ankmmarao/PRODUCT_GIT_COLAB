@@ -22,6 +22,7 @@ public class ProductUtility {
             System.out.println("3. View Product By Code");
             System.out.println("4. Update Product Name");
             System.out.println("5. Delete Product");
+            System.out.println("8. Display Expire Products");
             System.out.println("9. Display Activate Products");
             System.out.println("10. Exit");
             System.out.print("Enter Your Choice: ");
@@ -30,41 +31,43 @@ public class ProductUtility {
 
             switch (choice) {
 
-            case 1:
-                createProduct();
-                break;
+                case 1:
+                    createProduct();
+                    break;
 
-            case 2:
-                displayAllProducts();
-                break;
+                case 2:
+                    displayAllProducts();
+                    break;
 
-            case 3:
-                viewProductByCode();
-                break;
+                case 3:
+                    viewProductByCode();
+                    break;
 
-            case 4:
-                updateProductName();
-                break;
+                case 4:
+                    updateProductName();
+                    break;
 
-            case 5:
-                deleteProduct();
-                break;
+                case 5:
+                    deleteProduct();
+                    break;
 
+                case 8:
+                    displayExpireProducts();
 
+                case 9:
+                    displayActivateProducts();
+                    break;
 
-            case 9:
-                displayActivateProducts();
-                break;
+                case 10:
+                    System.out.println("Thank You... Application Closed.");
+                    System.exit(0);
 
-            case 10:
-                System.out.println("Thank You... Application Closed.");
-                System.exit(0);
-
-            default:
-                System.out.println("Invalid Choice. Please Try Again.");
+                default:
+                    System.out.println("Invalid Choice. Please Try Again.");
             }
         }
     }
+
 
     // Create Product
     private static void createProduct() {
@@ -170,6 +173,22 @@ public class ProductUtility {
         }
 
         }
-    
-    
-    }
+
+
+        //Display Expire products
+        private static void displayExpireProducts() {
+            List<Product> products = productService.getExpireProducts();
+
+            if (products == null || products.isEmpty()) {
+                System.out.println("No Products Found.");
+                return;
+            }
+
+            for (Product product : products) {
+                System.out.println(product);
+            }
+        }
+
+
+
+}
