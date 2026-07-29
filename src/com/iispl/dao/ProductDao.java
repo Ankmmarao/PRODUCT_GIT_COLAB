@@ -1,8 +1,7 @@
 package com.iispl.dao;
 
-import java.util.List;
-
 import com.iispl.entity.Product;
+import java.util.List;
 
 public interface ProductDao {
 
@@ -20,5 +19,8 @@ public interface ProductDao {
 
     // Delete a product by product code
     void deleteProduct(String productCode);
+
+    // Retrieve all active products
+    List<Product> displayActiveProduct();
 
 }

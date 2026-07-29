@@ -1,12 +1,11 @@
 package com.iispl.main;
 
-import java.time.LocalDate;
-import java.util.List;
-import java.util.Scanner;
-
 import com.iispl.entity.Product;
 import com.iispl.service.ProductServiceIMPL;
 import com.iispl.service.ProductServices;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Scanner;
 
 public class ProductUtility {
 
@@ -23,7 +22,8 @@ public class ProductUtility {
             System.out.println("3. View Product By Code");
             System.out.println("4. Update Product Name");
             System.out.println("5. Delete Product");
-            System.out.println("6. Exit");
+            System.out.println("9. Display Activate Products");
+            System.out.println("10. Exit");
             System.out.print("Enter Your Choice: ");
 
             int choice = scanner.nextInt();
@@ -50,7 +50,13 @@ public class ProductUtility {
                 deleteProduct();
                 break;
 
-            case 6:
+
+
+            case 9:
+                displayActivateProducts();
+                break;
+
+            case 10:
                 System.out.println("Thank You... Application Closed.");
                 System.exit(0);
 
@@ -139,4 +145,31 @@ public class ProductUtility {
 
         productService.deleteProduct(productCode);
     }
-}
+
+    // Display Active Products
+    private static void displayActivateProducts() {
+
+        List<Product> activeProducts = productService.displayActiveProduct();
+
+        if (activeProducts == null || activeProducts.isEmpty()) {
+            System.out.println("No Active Products Found.");
+            return;
+        }
+
+        System.out.printf("%-15s %-20s %-30s %-15s %-15s%n",
+                "Product Code", "Product Name", "Description", "Activation", "Expiry");
+        System.out.println("-".repeat(95));
+
+        for (Product product : activeProducts) {
+            System.out.printf("%-15s %-20s %-30s %-15s %-15s%n",
+                    product.getProductCode(),
+                    product.getProductName(),
+                    product.getProductDescription(),
+                    product.getActivationDate(),
+                    product.getExpiryDate());
+        }
+
+        }
+    
+    
+    }
