@@ -213,5 +213,32 @@ public class ProductDaoIMPL implements ProductDao {
 
         return activeProducts;
     }
+
+@Override
+public void searchProductDetailsByName(String productName) {
+    List<Product> products = new ArrayList<>();
+    String searchQuery = "select * from product where productname=?";
+    try{
+        DataSource datasource=ConnectionPool.getDataSource();
+        try {
+            Connection connection = datasource.getConnection();
+            PreparedStatement ps=connection.prepareStatement(searchQuery);
+            ps.setString(1, productName);
+            ps.executeQuery();
+            for(Product product:products)
+            {
+                if(product.getProductName().equalsIgnoreCase(productName))
+                {
+                    System.out.println(product);
+                }
+                else
+                System.out.println("Product is not found !!!");
+            }
+        }
+    } 
+    } catch (Exception e) {
+            e.printStackTrace();
+        }   
+}
 	
 }

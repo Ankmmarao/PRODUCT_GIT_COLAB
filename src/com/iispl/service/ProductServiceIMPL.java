@@ -50,4 +50,10 @@ public class ProductServiceIMPL implements ProductServices {
 
     }
 
+     @Override
+     public void searchProductDetailsByName(String productName) {
+        productDao.searchProductDetailsByName( productName);
+
+     }
+
 }
