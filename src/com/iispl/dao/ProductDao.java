@@ -23,4 +23,7 @@ public interface ProductDao {
     // Retrieve all active products
     List<Product> displayActiveProduct();
 
+    //Retrieve a product details by its name
+    void searchProductDetailsByName(String productName);
+
 }

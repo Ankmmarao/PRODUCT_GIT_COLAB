@@ -22,6 +22,7 @@ public class ProductUtility {
             System.out.println("3. View Product By Code");
             System.out.println("4. Update Product Name");
             System.out.println("5. Delete Product");
+            System.out.println("7. Search Products By Name");
             System.out.println("9. Display Activate Products");
             System.out.println("10. Exit");
             System.out.print("Enter Your Choice: ");
@@ -50,8 +51,9 @@ public class ProductUtility {
                 deleteProduct();
                 break;
 
-
-
+            case 7:
+                searchProductDetailsByName();
+                break;
             case 9:
                 displayActivateProducts();
                 break;
@@ -170,6 +172,12 @@ public class ProductUtility {
         }
 
         }
+
+    private static void searchProductDetailsByName() {
+        System.out.println("Enter product name ");
+        String productName=scanner.nextLine();
+        productService.searchProductDetailsByName(productName);
+    }
     
     
     }
